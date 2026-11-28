@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -10,7 +11,6 @@ public class RunScript : MonoBehaviour
     private Camera mainCamera;
     [SerializeField] private float speed = 0f;
     [SerializeField] private float maxSpeed = 10f;
-
     [SerializeField] private Vector3 moveDirection;
     [SerializeField] private float acceleration = 2f;
     [SerializeField] private float deceleration = 4f;
@@ -21,11 +21,17 @@ public class RunScript : MonoBehaviour
     [SerializeField] private float runningDistance = 0.1f;
     [SerializeField] private float sprintDistance = 0.12f;
 
+    [Header("Boost Settings")]
+    [SerializeField] private float boostSpeed = 16f; 
+    [SerializeField] private float boostDuration = 2f;
+    private bool isBoosting = false;
+    private Coroutine boostCoroutine;
+
     private Vector3 rightCurrentPos;
     private Vector3 leftCurrentPos;
-
     private Vector3 rightPrevPos;
     private Vector3 leftPrevPos;
+
     private void Start()
     {
         mainCamera = Camera.main;
@@ -33,21 +39,16 @@ public class RunScript : MonoBehaviour
         rightPrevPos = rightHand.transform.position;
         leftPrevPos = leftHand.transform.position;
 
-        moveDirection = Vector3.ProjectOnPlane(
-            mainCamera.transform.forward,
-            Vector3.up
-        ).normalized;
+        moveDirection = Vector3.ProjectOnPlane(mainCamera.transform.forward,Vector3.up).normalized;
     }
 
     private void Update()
     {
-
-        rightCurrentPos = rightHand.transform.position ;
+        rightCurrentPos = rightHand.transform.position;
         leftCurrentPos = leftHand.transform.position;
-
         bool isMoving = CalculateMoveHands();
 
-        if (isMoving)
+        if (isMoving || isBoosting)
         {
             Vector3 cameraForward = Vector3.ProjectOnPlane(
                 mainCamera.transform.forward,
@@ -58,7 +59,15 @@ public class RunScript : MonoBehaviour
             {
                 moveDirection = cameraForward.normalized;
             }
+        }
 
+        if (isBoosting)
+        {
+            speed = boostSpeed;
+            if (particleScript != null) particleScript.FastSpeedParticles();
+        }
+        else if (isMoving)
+        {
             speed = Mathf.MoveTowards(
                 speed,
                 maxSpeed,
@@ -72,7 +81,7 @@ public class RunScript : MonoBehaviour
                 0f,
                 deceleration * Time.deltaTime
             );
-            particleScript.StopShowingParticles();
+            if (particleScript != null) particleScript.StopShowingParticles();
         }
 
         body.Move(moveDirection * speed * Time.deltaTime);
@@ -81,40 +90,51 @@ public class RunScript : MonoBehaviour
         leftPrevPos = leftCurrentPos;
     }
 
+    public void ActivateSpeedBoost()
+    {
+        if (boostCoroutine != null)
+        {
+            StopCoroutine(boostCoroutine);
+        }
+
+        boostCoroutine = StartCoroutine(BoostRoutine());
+    }
+
+    private IEnumerator BoostRoutine()
+    {
+        isBoosting = true;
+        yield return new WaitForSeconds(boostDuration);
+        isBoosting = false;
+        boostCoroutine = null;
+    }
+
     private bool CalculateMoveHands()
     {
-        float rightDist = Vector3.Distance(
-            rightCurrentPos, rightPrevPos
-        );
-
-        float leftDist = Vector3.Distance(
-            leftCurrentPos, leftPrevPos
-        );
+        float rightDist = Vector3.Distance(rightCurrentPos, rightPrevPos);
+        float leftDist = Vector3.Distance(leftCurrentPos, leftPrevPos);
 
         bool rightMoving = rightDist > walkingDistance;
         bool leftMoving = leftDist > walkingDistance;
 
-        Debug.Log(
-            $"Right: {rightDist:F4} ({rightMoving}) | " +
-            $"Left: {leftDist:F4} ({leftMoving}) | " +
-            $"Speed: {speed:F2}"
-        );
-        if (rightDist > sprintDistance || leftDist > sprintDistance)
+        if (!isBoosting)
         {
-            acceleration = sprintSpeed;
-            particleScript.FastSpeedParticles();
+            if (rightDist > sprintDistance || leftDist > sprintDistance)
+            {
+                acceleration = sprintSpeed;
+                if (particleScript != null) particleScript.FastSpeedParticles();
+            }
+            else if (rightDist > runningDistance || leftDist > runningDistance)
+            {
+                acceleration = runningSpeed;
+                if (particleScript != null) particleScript.MidSpeedParticles();
+            }
+            else
+            {
+                acceleration = walkingSpeed;
+                if (particleScript != null) particleScript.WalkSpeedParticles();
+            }
         }
-        else if (rightDist > runningDistance || leftDist > runningDistance)
-        {
-            acceleration = runningSpeed;
-            particleScript.MidSpeedParticles();
-        }
-        else
-        {
-            acceleration = walkingSpeed;
-            particleScript.WalkSpeedParticles();
-        }
-        return rightMoving || leftMoving;
 
+        return rightMoving || leftMoving;
     }
 }
