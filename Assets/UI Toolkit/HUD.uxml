@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/GameHUDStyle.uss?fileID=7433441132597879392&amp;guid=7f21fa8a55b819b44ac6ea17e8b849ae&amp;type=3#GameHUDStyle"/>
+    <ui:VisualElement name="HudRoot" class="hud-root">
+        <ui:VisualElement class="top-section">
+            <ui:Label text="RACE PROGRESS" class="progress-title"/>
+            <ui:VisualElement class="progress-track">
+                <ui:VisualElement name="ProgressFill" class="progress-fill"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="center-section">
+            <ui:VisualElement name="BoostReadyIcon" class="boost-icon" style="display: none;"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="bottom-section">
+            <ui:VisualElement class="speedometer-box">
+                <ui:Label name="SpeedValueLabel" text="0.0" class="speed-number"/>
+                <ui:Label text="m/s" class="speed-unit"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

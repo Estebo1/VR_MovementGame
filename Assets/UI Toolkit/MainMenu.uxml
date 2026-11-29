@@ -1,0 +1,53 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/MainMenuStyle.uss?fileID=7433441132597879392&amp;guid=876568497f565544b943588b6e0be23f&amp;type=3#MainMenuStyle"/>
+    <ui:VisualElement name="MainPanel" class="root-container" style="display: flex;">
+        <ui:VisualElement class="header">
+            <ui:Label text="VR Runner" class="title-label"/>
+            <ui:VisualElement class="title-underline"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="middle-row">
+            <ui:Button name="BtnPlay" class="tile tile-play">
+                <ui:Label text="Play" class="tile-label-large"/>
+            </ui:Button>
+            <ui:VisualElement class="right-column">
+                <ui:Button name="BtnOptions" class="tile tile-options">
+                    <ui:VisualElement name="IconOptions" class="icon-box"/>
+                    <ui:Label text="Options" class="tile-label-small"/>
+                </ui:Button>
+                <ui:Button name="BtnExit" class="tile tile-exit" style="border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 0;">
+                    <ui:VisualElement name="IconExit" class="icon-box"/>
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Button name="BtnRecords" class="tile tile-records">
+            <ui:Label text="Records" class="tile-label-medium"/>
+        </ui:Button>
+    </ui:VisualElement>
+    <ui:VisualElement name="OptionsPanel" class="root-container" style="display: none;">
+        <ui:VisualElement class="header">
+            <ui:Label text="Options" class="title-label"/>
+            <ui:VisualElement class="title-underline"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="middle-row">
+            <ui:VisualElement name="PostureGuideImage" class="tile posture-image-box"/>
+            <ui:VisualElement class="right-column">
+                <ui:Button name="BtnRecalibrate" class="tile tile-calibrate">
+                    <ui:Label text="Calibrate Height" class="tile-label-calibrate"/>
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Button name="BtnBackFromOptions" class="tile tile-records">
+            <ui:Label text="Back" class="tile-label-medium"/>
+        </ui:Button>
+    </ui:VisualElement>
+    <ui:VisualElement name="RecordsPanel" class="root-container" style="display: none;">
+        <ui:VisualElement class="header">
+            <ui:Label text="Top 10 Records" class="title-label"/>
+            <ui:VisualElement class="title-underline"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="RecordsListContainer" class="records-board"/>
+        <ui:Button name="BtnBackFromRecords" class="tile tile-records">
+            <ui:Label text="Back" class="tile-label-medium"/>
+        </ui:Button>
+    </ui:VisualElement>
+</ui:UXML>

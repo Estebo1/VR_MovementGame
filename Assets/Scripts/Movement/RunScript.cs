@@ -32,6 +32,8 @@ public class RunScript : MonoBehaviour
     private Vector3 rightPrevPos;
     private Vector3 leftPrevPos;
 
+    public float CurrentSpeed => speed;
+
     private void Start()
     {
         mainCamera = Camera.main;
