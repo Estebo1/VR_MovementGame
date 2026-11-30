@@ -16,5 +16,20 @@
                 <ui:Label text="m/s" class="speed-unit"/>
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="PauseOverlay" class="pause-overlay" style="display: none;">
+            <ui:Label text="PAUSED" class="pause-title"/>
+            <ui:VisualElement class="pause-underline"/>
+            <ui:VisualElement class="pause-buttons-column">
+                <ui:Button name="BtnResume" class="pause-tile pause-resume">
+                    <ui:Label text="Resume" class="pause-btn-label"/>
+                </ui:Button>
+                <ui:Button name="BtnRecalibrate" class="pause-tile pause-recalibrate">
+                    <ui:Label text="Recalibrate" class="pause-btn-label"/>
+                </ui:Button>
+                <ui:Button name="BtnExitToMenu" class="pause-tile pause-exit">
+                    <ui:Label text="Exit" class="pause-btn-label"/>
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
