@@ -61,8 +61,7 @@
 
 .speedometer-box {
     background-color: rgba(15, 15, 15, 0.8);
-    border-right-width: 6px;
-    border-right-color: rgb(0, 150, 255);
+    
     padding: 15px 28px;
     flex-direction: row;
     align-items: baseline;
@@ -94,13 +93,19 @@
     justify-content: center;
     align-items: center;
     padding: 40px;
+    picking-mode: Position;
 }
 
 .pause-title {
-    font-size: 64px;
-    color: white;
-    -unity-font-style: bold;
-    margin: 0;
+    height: 95px;
+    margin-bottom: 18px;
+    border-width: 0;
+    border-radius: 0;
+    justify-content: center;
+    align-items: center;
+    transition-duration: 0.12s;
+    transition-property: scale, border-width;
+    picking-mode: Position;
 }
 
 .pause-underline {
@@ -153,4 +158,32 @@
 
 .pause-recalibrate .pause-btn-label {
     color: white;
+}
+
+    .recalibrate-middle-row {
+    flex-direction: row;
+    width: 75%;
+    height: 52%;
+    justify-content: space-between;
+    align-items: stretch;
+}
+
+.posture-image-box {
+    flex-grow: 1;
+    background-color: rgb(35, 35, 35);
+    -unity-background-scale-mode: scale-to-fit;
+    margin-right: 20px;
+}
+
+.tile-calibrate-action {
+    width: 34%;
+    height: 100%;
+    background-color: rgb(0, 120, 215);
+    margin-bottom: 0;
+}
+/* ---RECALIBRAR--- */
+.tile-calibrate-action .pause-btn-label {
+    color: white;
+    white-space: normal;
+    -unity-text-align: middle-center;
 }

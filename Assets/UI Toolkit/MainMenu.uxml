@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/UI%20Toolkit/MainMenuStyle.uss?fileID=7433441132597879392&amp;guid=876568497f565544b943588b6e0be23f&amp;type=3#MainMenuStyle"/>
-    <ui:VisualElement name="MainPanel" class="root-container" style="display: flex;">
+    <ui:VisualElement name="MainPanel" class="root-container" style="display: none;">
         <ui:VisualElement class="header">
             <ui:Label text="VR Runner" class="title-label"/>
             <ui:VisualElement class="title-underline"/>
@@ -23,7 +23,7 @@
             <ui:Label text="Records" class="tile-label-medium"/>
         </ui:Button>
     </ui:VisualElement>
-    <ui:VisualElement name="OptionsPanel" class="root-container" style="display: none;">
+    <ui:VisualElement name="OptionsPanel" class="root-container" style="display: flex;">
         <ui:VisualElement class="header">
             <ui:Label text="Options" class="title-label"/>
             <ui:VisualElement class="title-underline"/>

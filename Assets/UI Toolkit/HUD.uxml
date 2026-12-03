@@ -1,35 +1,68 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
-    <Style src="project://database/Assets/UI%20Toolkit/GameHUDStyle.uss?fileID=7433441132597879392&amp;guid=7f21fa8a55b819b44ac6ea17e8b849ae&amp;type=3#GameHUDStyle"/>
+    <Style src="project://database/Assets/UI%20Toolkit/GameHUDStyle.uss" />
+
     <ui:VisualElement name="HudRoot" class="hud-root">
+        
+        <!--Barra de progreso-->
         <ui:VisualElement class="top-section">
-            <ui:Label text="RACE PROGRESS" class="progress-title"/>
+            <ui:Label text="RACE PROGRESS" class="progress-title" />
             <ui:VisualElement class="progress-track">
-                <ui:VisualElement name="ProgressFill" class="progress-fill"/>
+                <ui:VisualElement name="ProgressFill" class="progress-fill" />
             </ui:VisualElement>
         </ui:VisualElement>
+
+        <!--Icono habilidad -->
         <ui:VisualElement class="center-section">
-            <ui:VisualElement name="BoostReadyIcon" class="boost-icon" style="display: none;"/>
+            <ui:VisualElement name="BoostReadyIcon" class="boost-icon" style="display: none;" />
         </ui:VisualElement>
+
+        <!--Velociumetro-->
         <ui:VisualElement class="bottom-section">
             <ui:VisualElement class="speedometer-box">
-                <ui:Label name="SpeedValueLabel" text="0.0" class="speed-number"/>
-                <ui:Label text="m/s" class="speed-unit"/>
+                <ui:Label name="SpeedValueLabel" text="0.0" class="speed-number" />
+                <ui:Label text="m/s" class="speed-unit" />
             </ui:VisualElement>
         </ui:VisualElement>
+
+        <!--Menu Pausa-->
         <ui:VisualElement name="PauseOverlay" class="pause-overlay" style="display: none;">
-            <ui:Label text="PAUSED" class="pause-title"/>
-            <ui:VisualElement class="pause-underline"/>
+            <ui:Label text="PAUSED" class="pause-title" />
+            <ui:VisualElement class="pause-underline" />
+
             <ui:VisualElement class="pause-buttons-column">
                 <ui:Button name="BtnResume" class="pause-tile pause-resume">
-                    <ui:Label text="Resume" class="pause-btn-label"/>
+                    <ui:Label text="Resume" class="pause-btn-label" />
                 </ui:Button>
-                <ui:Button name="BtnRecalibrate" class="pause-tile pause-recalibrate">
-                    <ui:Label text="Recalibrate" class="pause-btn-label"/>
+
+                <ui:Button name="BtnOpenRecalibrate" class="pause-tile pause-recalibrate">
+                    <ui:Label text="Recalibrate" class="pause-btn-label" />
                 </ui:Button>
+
                 <ui:Button name="BtnExitToMenu" class="pause-tile pause-exit">
-                    <ui:Label text="Exit" class="pause-btn-label"/>
+                    <ui:Label text="Quit" class="pause-btn-label" />
                 </ui:Button>
             </ui:VisualElement>
         </ui:VisualElement>
+
+        <!--Menu Recalibrar-->
+        <ui:VisualElement name="RecalibrateOverlay" class="pause-overlay" style="display: none;">
+            <ui:Label text="CALIBRATION" class="pause-title" />
+            <ui:VisualElement class="pause-underline" />
+
+            <ui:VisualElement class="recalibrate-middle-row">
+                <!-- Imagen de postura VR -->
+                <ui:VisualElement name="PostureGuideImage" class="posture-image-box" />
+
+                <!-- Boton calibrar -->
+                <ui:Button name="BtnCalibrateHeight" class="pause-tile tile-calibrate-action">
+                    <ui:Label text="Calibrate Height" class="pause-btn-label" />
+                </ui:Button>
+            </ui:VisualElement>
+
+            <ui:Button name="BtnBackFromRecalibrate" class="pause-tile pause-exit" style="width: 45%; margin-top: 18px;">
+                <ui:Label text="Return" class="pause-btn-label" />
+            </ui:Button>
+        </ui:VisualElement>
+
     </ui:VisualElement>
 </ui:UXML>
