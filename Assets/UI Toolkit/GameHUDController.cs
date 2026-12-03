@@ -28,22 +28,6 @@ public class GameHUDController : MonoBehaviour
     private VisualElement recalibrateOverlay;
     private Label speedValueLabel;
 
-    private void Awake()
-    {
-        // Si no asignaste ninguna acción en el Inspector, crea bindings universales para South / A
-        if (pauseInput.action == null)
-        {
-            var action = new InputAction(name: "TogglePause", type: InputActionType.Button);
-
-            action.AddBinding("<XRController>{RightHand}/primaryButton");
-            action.AddBinding("<OculusTouchController>{RightHand}/primaryButton");
-            action.AddBinding("<XRController>/primaryButton");
-            action.AddBinding("<Keyboard>/escape");
-
-            pauseInput = new InputActionProperty(action);
-        }
-    }
-
     private void OnEnable()
     {
         var root = GetComponent<UIDocument>().rootVisualElement;
@@ -179,6 +163,11 @@ public class GameHUDController : MonoBehaviour
         if (pauseOverlay != null)
         {
             pauseOverlay.style.display = isPaused ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        if(recalibrateOverlay != null)
+        {
+            recalibrateOverlay.style.display = DisplayStyle.None;
         }
 
         Time.timeScale = isPaused ? 0f : 1f;
