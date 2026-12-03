@@ -38,16 +38,15 @@ public class RunScript : MonoBehaviour
     {
         mainCamera = Camera.main;
 
-        rightPrevPos = rightHand.transform.position;
-        leftPrevPos = leftHand.transform.position;
-
+        rightPrevPos = rightHand.transform.localPosition;
+        leftPrevPos = leftHand.transform.localPosition;
         moveDirection = Vector3.ProjectOnPlane(mainCamera.transform.forward,Vector3.up).normalized;
     }
 
     private void Update()
     {
-        rightCurrentPos = rightHand.transform.position;
-        leftCurrentPos = leftHand.transform.position;
+        rightCurrentPos = rightHand.transform.localPosition;
+        leftCurrentPos = leftHand.transform.localPosition;
         bool isMoving = CalculateMoveHands();
 
         if (isMoving || isBoosting)

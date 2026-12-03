@@ -5,6 +5,11 @@ using UnityEngine.XR;
 
 public class GestureManager : MonoBehaviour
 {
+
+    [SerializeField] private Transform mainCameraTransform;
+    [SerializeField] private Transform leftHandTransform;
+    [SerializeField] private Transform rightHandTransform;
+
     [SerializeField] private Gesture startingGesture;
     [SerializeField] private Gesture[] gestures;
     [SerializeField] private float cooldownGestures;
@@ -23,6 +28,13 @@ public class GestureManager : MonoBehaviour
     private bool hasCastedStartingGesture = false;
     private bool hasCastedGesture = false;
     public bool IsCasting => isCasting;
+    private void Awake()
+    {
+        if (PlayerData.Instance != null)
+        {
+            PlayerData.Instance.BindXRTransforms(mainCameraTransform, leftHandTransform, rightHandTransform);
+        }
+    }
     void Start()
     {
         startingGesture.Cast.AddListener(IsStartingGestureCasted);
@@ -33,6 +45,21 @@ public class GestureManager : MonoBehaviour
         }
     }
 
+    public void ApplyCalibrationToGestures()
+    {
+        if (startingGesture != null)
+            startingGesture.RecalculateColliders();
+
+        if (gestures != null)
+        {
+            foreach (Gesture gesture in gestures)
+            {
+                if (gesture != null)
+                    gesture.RecalculateColliders();
+            }
+        }
+        Physics.SyncTransforms();
+    }
     void Update()
     {
         switch (currentState)

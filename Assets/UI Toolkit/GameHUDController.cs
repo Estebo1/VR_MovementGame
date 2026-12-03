@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -17,6 +18,13 @@ public class GameHUDController : MonoBehaviour
     [SerializeField] private InputActionProperty pauseInput;
     public UnityEvent OnRecalibrateRequested;
 
+    [Header("Records")]
+    [SerializeField] private string defaultRunnerName = "Runner";
+
+    private Label timerValueLabel;
+    private float elapsedRaceTime = 0f;
+    private bool isRaceFinished = false;
+
     private float[] segmentDistances;
     private float totalTrackLength;
     private int currentSegment = 0;
@@ -26,7 +34,15 @@ public class GameHUDController : MonoBehaviour
     private VisualElement boostReadyIcon;
     private VisualElement pauseOverlay;
     private VisualElement recalibrateOverlay;
+    private VisualElement calibratingCountdownOverlay;
     private Label speedValueLabel;
+    private Label countdownNumberLabel;
+    private bool isCalibrating;
+
+
+    private Transform originalParent;
+    private Vector3 originalLocalPos;
+    private Quaternion originalLocalRot;
 
     private void OnEnable()
     {
@@ -36,6 +52,7 @@ public class GameHUDController : MonoBehaviour
         boostReadyIcon = root.Q<VisualElement>("BoostReadyIcon");
         pauseOverlay = root.Q<VisualElement>("PauseOverlay");
         recalibrateOverlay = root.Q<VisualElement>("RecalibrateOverlay");
+        calibratingCountdownOverlay = root.Q<VisualElement>("CalibratingCountdownOverlay");
         speedValueLabel = root.Q<Label>("SpeedValueLabel");
 
         Button btnResume = root.Q<Button>("BtnResume");
@@ -49,14 +66,15 @@ public class GameHUDController : MonoBehaviour
         if (btnOpenRecalibration != null) btnOpenRecalibration.clicked += OpenRecalibrateMenu;
         if (btnExit != null) btnExit.clicked += ExitToMainMenu;
 
-        if (btnRecalibrate != null) btnRecalibrate.clicked += RecalibratePlayer;
-        if (btnBackFromRecalibrate != null) btnBackFromRecalibrate.clicked += BackToPauseMenu;
+        root.Q<Button>("BtnCalibrateHeight").clicked += StartCalibrationSequence;
+        root.Q<Button>("BtnBackFromRecalibrate").clicked += BackToPauseMenu;
 
         if (pauseInput.action != null)
         {
             pauseInput.action.performed += OnPauseButtonPressed;
             pauseInput.action.Enable();
         }
+        timerValueLabel = root.Q<Label>("TimerValueLabel");
     }
 
     private void OnDisable()
@@ -70,15 +88,33 @@ public class GameHUDController : MonoBehaviour
     }
     private void Start()
     {
+        // Guarda su posición original pegada a la Main Camera
+        originalParent = transform.parent;
+        originalLocalPos = transform.localPosition;
+        originalLocalRot = transform.localRotation;
+
         CalculateTrackLength();
     }
     private void Update()
     {
-        if (isPaused) return;
+        if (isPaused)
+        {
+            Physics.SyncTransforms();
+            return;
+        }
+        UpdateRaceTimer();
         UpdateSpeedometer();
         UpdateRaceProgress();
     }
-
+    private void UpdateRaceTimer()
+    {
+        if (isRaceFinished) return;
+        elapsedRaceTime += Time.deltaTime;
+        if (timerValueLabel != null)
+        {
+            timerValueLabel.text = RecordsManager.FormatTime(elapsedRaceTime);
+        }
+    }
     private void UpdateSpeedometer()
     {
         if (runScript == null || speedValueLabel == null) return;
@@ -154,30 +190,80 @@ public class GameHUDController : MonoBehaviour
     }
     private void OnPauseButtonPressed(InputAction.CallbackContext ctx)
     {
+        if (isCalibrating) return;
         SetPauseState(!isPaused);
     }
     public void SetPauseState(bool pause)
     {
         isPaused = pause;
 
-        if (pauseOverlay != null)
+        if (isPaused)
         {
-            pauseOverlay.style.display = isPaused ? DisplayStyle.Flex : DisplayStyle.None;
-        }
+            transform.SetParent(null, true);
 
-        if(recalibrateOverlay != null)
-        {
+            pauseOverlay.style.display = DisplayStyle.Flex;
             recalibrateOverlay.style.display = DisplayStyle.None;
-        }
+            if (calibratingCountdownOverlay != null)
+                calibratingCountdownOverlay.style.display = DisplayStyle.None;
 
-        Time.timeScale = isPaused ? 0f : 1f;
+            Time.timeScale = 0f;
+        }
+        else
+        {
+            if (originalParent != null)
+            {
+                transform.SetParent(originalParent, false);
+                transform.localPosition = originalLocalPos;
+                transform.localRotation = originalLocalRot;
+            }
+            pauseOverlay.style.display = DisplayStyle.None;
+            recalibrateOverlay.style.display = DisplayStyle.None;
+            if (calibratingCountdownOverlay != null)
+                calibratingCountdownOverlay.style.display = DisplayStyle.None;
+
+            Time.timeScale = 1f;
+        }
     }
     private void OpenRecalibrateMenu()
     {
         pauseOverlay.style.display = DisplayStyle.None;
         recalibrateOverlay.style.display = DisplayStyle.Flex;
     }
+    private void StartCalibrationSequence()
+    {
+        if (isCalibrating) return;
+        StartCoroutine(CalibrationCountdownRoutine());
+    }
+    private IEnumerator CalibrationCountdownRoutine()
+    {
+        isCalibrating = true;
 
+        // 1. Ocultar menú de calibrar y mostrar pantalla "CALIBRATING... DON'T MOVE"
+        recalibrateOverlay.style.display = DisplayStyle.None;
+        if (calibratingCountdownOverlay != null)
+            calibratingCountdownOverlay.style.display = DisplayStyle.Flex;
+
+        // 2. Cuenta regresiva de 3 segundos en tiempo real (ignora Time.timeScale = 0)
+        for (int i = 3; i > 0; i--)
+        {
+            if (countdownNumberLabel != null)
+                countdownNumberLabel.text = i.ToString();
+
+            yield return new WaitForSecondsRealtime(1f);
+        }
+
+        if (PlayerData.Instance != null)
+        {
+            PlayerData.SaveHandsPosition();
+        }
+        OnRecalibrateRequested?.Invoke();
+
+        if (calibratingCountdownOverlay != null)
+            calibratingCountdownOverlay.style.display = DisplayStyle.None;
+
+        pauseOverlay.style.display = DisplayStyle.Flex;
+        isCalibrating = false;
+    }
     private void BackToPauseMenu()
     {
         recalibrateOverlay.style.display = DisplayStyle.None;

@@ -187,3 +187,19 @@
     white-space: normal;
     -unity-text-align: middle-center;
 }
+
+.calibrating-warning {
+    font-size: 38px;
+    color: yellow;
+    -unity-font-style: bold;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    picking-mode: Ignore;
+}
+.hud-timer-label {
+    font-size: 42px;
+    color: white;
+    -unity-font-style: bold;
+    letter-spacing: 2px;
+    picking-mode: Ignore;
+}

@@ -50,4 +50,8 @@
             <ui:Label text="Back" class="tile-label-medium"/>
         </ui:Button>
     </ui:VisualElement>
+    <ui:VisualElement name="CalibratingCountdownOverlay" class="pause-overlay" style="display: none; font-size: 68px;">
+            <ui:Label text="CALIBRATING..." class="pause-title" style="color: rgb(255, 233, 0);"/>
+            <ui:Label text="DONT MOVE" class="calibrating-warning"/>
+        </ui:VisualElement>
 </ui:UXML>

@@ -18,7 +18,7 @@ public class RecordsWrapper
 
 public static class RecordsManager
 {
-    private const string SaveKey = "VRRunner_Top10Records";
+    private const string SaveKey = "Runner";
     private const int MaxRecords = 10;
 
     public static void AddRecord(string playerName, float timeSeconds)

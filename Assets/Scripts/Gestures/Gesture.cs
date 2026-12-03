@@ -31,6 +31,10 @@ public abstract class Gesture : MonoBehaviour
     {
         InitArray(rightColliders, GestureCollider.EHandType.Right);
         InitArray(leftColliders, GestureCollider.EHandType.Left);
+        RecalculateColliders();
+    }
+    public void RecalculateColliders()
+    {
         CalculateColliderDistance();
     }
     protected abstract void CalculateColliderDistance();
