@@ -25,7 +25,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BackTex:
-        m_Texture: {fileID: 2800000, guid: 306babb84c4dbf54e892dcc3a511c867, type: 3}
+        m_Texture: {fileID: 2800000, guid: 0a37df2b17798434a89e0da642af1680, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
@@ -45,7 +45,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DownTex:
-        m_Texture: {fileID: 2800000, guid: 71e2639337842ff4f93ae80499e311bf, type: 3}
+        m_Texture: {fileID: 2800000, guid: 61c634c81bba9404d981c6b45dfd3d02, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
@@ -53,11 +53,11 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _FrontTex:
-        m_Texture: {fileID: 2800000, guid: 52dcf5df7b4aaa248a63341a15c7e962, type: 3}
+        m_Texture: {fileID: 2800000, guid: 66782f37153da2048aa25955d06053bf, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _LeftTex:
-        m_Texture: {fileID: 2800000, guid: 07b613bbd6fe657498e98cfd6992d4e7, type: 3}
+        m_Texture: {fileID: 2800000, guid: a590160b1da09b444a1e4682ac0a67c5, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
@@ -77,11 +77,11 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _RightTex:
-        m_Texture: {fileID: 2800000, guid: 57e5805bbbb8cd846a37fabc4e5e7566, type: 3}
+        m_Texture: {fileID: 2800000, guid: 27213a774b8c8314c94e4c2f3f8b9645, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _UpTex:
-        m_Texture: {fileID: 2800000, guid: b38e05f5fa22e7144989e41df4e0b181, type: 3}
+        m_Texture: {fileID: 2800000, guid: ee13e592ca4401e47958d85a4250c30e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
@@ -90,7 +90,7 @@ Material:
     - _Cutoff: 0.5
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
-    - _Exposure: 0.77
+    - _Exposure: 0.46
     - _GlossMapScale: 1
     - _Glossiness: 0.5
     - _GlossyReflections: 1
@@ -98,7 +98,7 @@ Material:
     - _Mode: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.02
-    - _Rotation: 0
+    - _Rotation: 4
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
@@ -109,3 +109,4 @@ Material:
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _Tint: {r: 0.49056602, g: 0.49056602, b: 0.49056602, a: 0.56078434}
   m_BuildTextureStacks: []
+  m_AllowLocking: 1

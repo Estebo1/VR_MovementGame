@@ -2,8 +2,8 @@
     <Style src="project://database/Assets/UI%20Toolkit/GameHUDStyle.uss?fileID=7433441132597879392&amp;guid=7f21fa8a55b819b44ac6ea17e8b849ae&amp;type=3#GameHUDStyle"/>
     <ui:VisualElement name="HudRoot" class="hud-root">
         <ui:VisualElement class="top-section">
-            <ui:Label text="RACE PROGRESS" class="progress-title"/>
-            <ui:VisualElement class="progress-track">
+            <ui:Label text="RACE PROGRESS" class="progress-title" style="font-size: 23px; color: rgba(0, 0, 0, 0.85);"/>
+            <ui:VisualElement class="progress-track" style="scale: 1 2;">
                 <ui:VisualElement name="ProgressFill" class="progress-fill"/>
             </ui:VisualElement>
         </ui:VisualElement>
@@ -56,8 +56,8 @@
         <ui:Label name="TimerValueLabel" text="00:00.00" class="hud-timer-label" style="translate: 266px -70px;"/>
     </ui:VisualElement>
     <ui:VisualElement name="FinishOverlay" class="pause-overlay" style="display: none;">
-        <ui:Label text="FINISH!" class="pause-title" style="color: rgb(255, 220, 0);"/>
-        <ui:Label name="FinalTimeLabel" text="00:00.00" class="finish-time-value"/>
+        <ui:Label text="FINISH!" class="pause-title" style="color: rgb(255, 220, 0); font-size: 92px;"/>
+        <ui:Label name="FinalTimeLabel" text="00:00.00" class="finish-time-value" style="color: rgb(96, 255, 0);"/>
         <ui:Label text="ENTER YOUR INITIALS" class="pause-subtitle"/>
         <ui:VisualElement class="initials-row">
             <ui:VisualElement class="letter-column">
@@ -77,10 +77,10 @@
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement class="recalibrate-middle-row" style="margin-top: 20px;">
-            <ui:Button name="BtnSaveAndRetry" class="pause-tile pause-resume">
+            <ui:Button name="BtnSaveAndRetry" class="pause-tile pause-resume" style="background-color: rgb(0, 255, 85);">
                 <ui:Label text="Save &amp; Retry" class="pause-btn-label"/>
             </ui:Button>
-            <ui:Button name="BtnSaveAndMenu" class="pause-tile pause-exit">
+            <ui:Button name="BtnSaveAndMenu" class="pause-tile pause-exit" style="color: rgb(255, 255, 255); background-color: rgb(255, 0, 0);">
                 <ui:Label text="Save &amp; Menu" class="pause-btn-label"/>
             </ui:Button>
         </ui:VisualElement>

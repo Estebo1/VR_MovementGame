@@ -3,23 +3,23 @@
     <ui:VisualElement name="MainPanel" class="root-container" style="display: flex;">
         <ui:VisualElement class="header">
             <ui:Label text="VR Runner" class="title-label"/>
-            <ui:VisualElement class="title-underline"/>
         </ui:VisualElement>
         <ui:VisualElement class="middle-row">
             <ui:Button name="BtnPlay" class="tile tile-play">
                 <ui:Label text="Play" class="tile-label-large"/>
             </ui:Button>
             <ui:VisualElement class="right-column">
-                <ui:Button name="BtnOptions" class="tile tile-options">
+                <ui:Button name="BtnOptions" class="tile tile-options" style="background-color: rgb(255, 252, 0);">
                     <ui:VisualElement name="IconOptions" class="icon-box"/>
-                    <ui:Label text="Options" class="tile-label-small"/>
+                    <ui:Label text="Options" class="tile-label-small" style="font-size: 82px;"/>
                 </ui:Button>
                 <ui:Button name="BtnExit" class="tile tile-exit">
-                    <ui:VisualElement name="IconExit" class="icon-box"/>
+                    <ui:VisualElement name="IconExit" class="icon-box" style="-unity-material: url(&quot;&quot;); background-image: none;"/>
+                    <ui:Label text="Leave&#10;" class="tile-label-small" style="font-size: 82px;"/>
                 </ui:Button>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:Button name="BtnRecords" class="tile tile-records">
+        <ui:Button name="BtnRecords" class="tile tile-records" style="background-color: rgb(255, 181, 0);">
             <ui:Label text="Records" class="tile-label-medium"/>
         </ui:Button>
     </ui:VisualElement>
@@ -41,7 +41,6 @@
     <ui:VisualElement name="RecordsPanel" class="root-container" style="display: none;">
         <ui:VisualElement class="header">
             <ui:Label text="Top 10 Records" class="title-label"/>
-            <ui:VisualElement class="title-underline"/>
         </ui:VisualElement>
         <ui:VisualElement name="RecordsListContainer" class="records-board"/>
         <ui:Button name="BtnBackFromRecords" class="tile tile-records">
@@ -51,7 +50,7 @@
     <ui:VisualElement name="CalibratingCountdownOverlay" class="pause-overlay" style="display: none;">
         <ui:Label text="CALIBRATING..." class="pause-title" style="color: rgb(255, 233, 0);"/>
         <ui:Label text="DON&apos;T MOVE" class="calibrating-warning"/>
-        <ui:VisualElement class="calibrating-image-box">
+        <ui:VisualElement class="calibrating-image-box" style="width: 700px; height: 400px;">
             <ui:Image scale-mode="ScaleToFit" source="project://database/Assets/UI%20Toolkit/1.png?fileID=2800000&amp;guid=d027068c85639b24d92bfb0dd3774c2b&amp;type=3#1" style="width: 100%; height: 100%;"/>
         </ui:VisualElement>
     </ui:VisualElement>

@@ -13,7 +13,11 @@ public class GestureManager : MonoBehaviour
     [SerializeField] private Gesture startingGesture;
     [SerializeField] private Gesture[] gestures;
     [SerializeField] private float cooldownGestures;
+    [SerializeField] private GameHUDController gameHUDController;
+    [SerializeField] private bool startWithBoostCharged = false;
 
+    private bool hasBoostCharge = false;
+    public bool HasBoostCharge => hasBoostCharge;
     private enum EGestureState
     {
         Idle,
@@ -40,12 +44,24 @@ public class GestureManager : MonoBehaviour
     {
         startingGesture.Cast.AddListener(IsStartingGestureCasted);
 
-        foreach(Gesture gesture in gestures)
+        foreach (Gesture gesture in gestures)
         {
             gesture.Cast.AddListener(IsGestureCasted);
         }
-    }
 
+        hasBoostCharge = startWithBoostCharged;
+        if (gameHUDController != null)
+            gameHUDController.SetBoostAvailable(hasBoostCharge);
+    }
+    public void GrantBoostCharge()
+    {
+        hasBoostCharge = true;
+        if (gameHUDController != null)
+        {
+            gameHUDController.SetBoostAvailable(true);
+        }
+        Debug.Log("¡Boost cargado! Icono encendido.");
+    }
     public void ApplyCalibrationToGestures()
     {
         if (startingGesture != null)
@@ -87,7 +103,7 @@ public class GestureManager : MonoBehaviour
     #region States
     void IdleState()
     {
-        if (IsRTPressed() && IsLTPressed())
+        if (hasBoostCharge && IsRTPressed() && IsLTPressed())
         {
             currentState = EGestureState.StartingGesture;
             Debug.LogWarning("Pressed Start");
@@ -193,6 +209,12 @@ public class GestureManager : MonoBehaviour
     public void IsGestureCasted()
     {
         hasCastedGesture = true;
+        hasBoostCharge = false;
+
+        if (gameHUDController != null)
+        {
+            gameHUDController.SetBoostAvailable(false);
+        }
     }
 }
  

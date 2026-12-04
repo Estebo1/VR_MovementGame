@@ -32,7 +32,7 @@ public class RunScript : MonoBehaviour
     private Vector3 leftCurrentPos;
     private Vector3 rightPrevPos;
     private Vector3 leftPrevPos;
-
+    public bool IsBoosting => isBoosting;
     public float CurrentSpeed => speed;
 
     private void Start()
