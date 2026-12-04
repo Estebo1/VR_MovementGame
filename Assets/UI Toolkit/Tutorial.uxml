@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/TutorialStyle.uss?fileID=7433441132597879392&amp;guid=a51651159a09d654c942fd18cad92a4f&amp;type=3#TutorialStyle"/>
+    <ui:VisualElement name="TutorialOverlay" class="tutorial-overlay" style="display: flex;">
+        <ui:Label name="TutorialStepIndicator" text="1 / 4" class="tutorial-step-badge"/>
+        <ui:Label name="TutorialInstructionLabel" text="SWING YOUR ARMS TO RUN" class="tutorial-title"/>
+        <ui:VisualElement name="TutorialPoseImage" class="tutorial-image-container"/>
+    </ui:VisualElement>
+</ui:UXML>

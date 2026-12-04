@@ -175,3 +175,103 @@
     color: rgb(0, 170, 255);
     -unity-font-style: bold;
 }
+.pause-overlay {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(14, 18, 30);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.pause-title {
+    font-size: 86px;
+    color: white;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    align-self: center;
+}
+
+.pause-subtitle {
+    font-size: 36px;
+    color: rgb(215, 225, 240);
+    -unity-text-align: middle-center;
+    align-self: center;
+    margin-bottom: 24px;
+}
+
+.recalibrate-middle-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    margin-bottom: 24px;
+}
+
+.posture-image-box {
+    width: 300px;
+    height: 300px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 220, 0, 0.7);
+    border-width: 3px;
+    border-radius: 18px;
+    padding: 12px;
+    align-items: center;
+    justify-content: center;
+}
+
+.calibrating-image-box {
+    width: 380px;
+    height: 380px;
+    margin-top: 24px;
+    align-items: center;
+    justify-content: center;
+}
+
+.pause-tile {
+    height: 110px;
+    min-width: 320px;
+    border-radius: 18px;
+    border-width: 0px;
+    align-items: center;
+    justify-content: center;
+    margin-left: 24px;
+    margin-right: 24px;
+}
+
+.tile-calibrate-action {
+    background-color: rgb(0, 180, 216);
+}
+
+.tile-calibrate-action:hover {
+    background-color: rgb(0, 215, 255);
+}
+
+.pause-exit {
+    background-color: rgb(217, 4, 41);
+    width: 360px;
+    align-self: center;
+    margin-top: 10px;
+}
+
+.pause-exit:hover {
+    background-color: rgb(245, 30, 65);
+}
+
+.pause-btn-label {
+    font-size: 38px;
+    color: white;
+    -unity-font-style: bold;
+}
+
+.calibrating-warning {
+    font-size: 44px;
+    color: rgb(255, 80, 80);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    align-self: center;
+    margin-top: 8px;
+}

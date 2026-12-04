@@ -28,6 +28,7 @@ public class GestureManager : MonoBehaviour
     private bool hasCastedStartingGesture = false;
     private bool hasCastedGesture = false;
     public bool IsCasting => isCasting;
+    public bool IsTutorialMode { get; set; }
     private void Awake()
     {
         if (PlayerData.Instance != null)
@@ -62,6 +63,7 @@ public class GestureManager : MonoBehaviour
     }
     void Update()
     {
+        if (IsTutorialMode) return;
         switch (currentState)
         {
             case EGestureState.Idle:

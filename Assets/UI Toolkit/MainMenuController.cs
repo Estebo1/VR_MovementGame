@@ -45,7 +45,7 @@ public class MainMenuController : MonoBehaviour
         root.Q<Button>("BtnExit").clicked += ExitGame;
         root.Q<Button>("BtnRecords").clicked += OpenRecordsPanel;
 
-        root.Q<Button>("BtnRecalibrate").clicked += StartCalibrationSequence;
+        root.Q<Button>("BtnCalibrateHeight").clicked += StartCalibrationSequence;
 
         root.Q<Button>("BtnBackFromOptions").clicked += () => ShowPanel(mainPanel);
         root.Q<Button>("BtnBackFromRecords").clicked += () => ShowPanel(mainPanel);
@@ -57,8 +57,7 @@ public class MainMenuController : MonoBehaviour
         optionsPanel.style.display = DisplayStyle.None;
         recordsPanel.style.display = DisplayStyle.None;
 
-        if (calibratingCountdownOverlay != null)
-            calibratingCountdownOverlay.style.display = DisplayStyle.None;
+        if (calibratingCountdownOverlay != null)calibratingCountdownOverlay.style.display = DisplayStyle.None;
 
         panelToShow.style.display = DisplayStyle.Flex;
     }

@@ -8,10 +8,10 @@
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement class="center-section">
-            <ui:VisualElement name="BoostReadyIcon" class="boost-icon" style="display: none;"/>
+            <ui:VisualElement name="BoostReadyIcon" class="boost-icon" style="display: none; translate: 0 419px;"/>
         </ui:VisualElement>
         <ui:VisualElement class="bottom-section">
-            <ui:VisualElement class="speedometer-box" style="translate: -260px 0;">
+            <ui:VisualElement class="speedometer-box" style="translate: -344px 0;">
                 <ui:Label name="SpeedValueLabel" text="0.0" class="speed-number"/>
                 <ui:Label text="m/s" class="speed-unit"/>
             </ui:VisualElement>
@@ -33,21 +33,56 @@
         </ui:VisualElement>
         <ui:VisualElement name="RecalibrateOverlay" class="pause-overlay" style="display: none;">
             <ui:Label text="CALIBRATION" class="pause-title"/>
-            <ui:VisualElement class="pause-underline"/>
+            <ui:Label text="Copy the position and hold still" class="pause-subtitle"/>
             <ui:VisualElement class="recalibrate-middle-row">
-                <ui:VisualElement name="PostureGuideImage" class="posture-image-box"/>
+                <ui:VisualElement name="PostureGuideImage" class="posture-image-box" style="width: 700px; height: 400px;">
+                    <ui:Image scale-mode="ScaleToFit" source="project://database/Assets/UI%20Toolkit/1.png?fileID=2800000&amp;guid=d027068c85639b24d92bfb0dd3774c2b&amp;type=3#1" style="width: 100%; height: 100%;"/>
+                </ui:VisualElement>
                 <ui:Button name="BtnCalibrateHeight" class="pause-tile tile-calibrate-action">
                     <ui:Label text="Calibrate Height" class="pause-btn-label"/>
                 </ui:Button>
             </ui:VisualElement>
-            <ui:Button name="BtnBackFromRecalibrate" class="pause-tile pause-exit" style="width: 45%; margin-top: 18px;">
+            <ui:Button name="BtnBackFromRecalibrate" class="pause-tile pause-exit">
                 <ui:Label text="Return" class="pause-btn-label"/>
             </ui:Button>
         </ui:VisualElement>
-        <ui:VisualElement name="CalibratingCountdownOverlay" class="pause-overlay" style="display: none; font-size: 68px;">
-            <ui:Label text="CALIBRATING..." class="pause-title" style="color: rgb(255, 233, 0);"/>
-            <ui:Label text="DONT MOVE" class="calibrating-warning"/>
+        <ui:VisualElement name="CalibratingCountdownOverlay" class="pause-overlay" style="display: none;">
+            <ui:Label text="CALIBRATING..." class="pause-title" style="color: rgb(255, 233, 0); -unity-font-style: bold; font-size: 73px;"/>
+            <ui:Label text="DON&apos;T MOVE" class="calibrating-warning"/>
+            <ui:VisualElement class="calibrating-image-box" style="width: 740px; height: 400px;">
+                <ui:Image scale-mode="ScaleToFit" source="project://database/Assets/UI%20Toolkit/1.png?fileID=2800000&amp;guid=d027068c85639b24d92bfb0dd3774c2b&amp;type=3#1" style="width: 100%; height: 100%;"/>
+            </ui:VisualElement>
         </ui:VisualElement>
         <ui:Label name="TimerValueLabel" text="00:00.00" class="hud-timer-label" style="translate: 266px -70px;"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="FinishOverlay" class="pause-overlay" style="display: none;">
+        <ui:Label text="FINISH!" class="pause-title" style="color: rgb(255, 220, 0);"/>
+        <ui:Label name="FinalTimeLabel" text="00:00.00" class="finish-time-value"/>
+        <ui:Label text="ENTER YOUR INITIALS" class="pause-subtitle"/>
+        <ui:VisualElement class="initials-row">
+            <ui:VisualElement class="letter-column">
+                <ui:Button name="BtnChar0Up" text="▲" class="letter-arrow-btn"/>
+                <ui:Label name="LabelChar0" text="A" class="letter-display"/>
+                <ui:Button name="BtnChar0Down" text="▼" class="letter-arrow-btn"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="letter-column">
+                <ui:Button name="BtnChar1Up" text="▲" class="letter-arrow-btn"/>
+                <ui:Label name="LabelChar1" text="A" class="letter-display"/>
+                <ui:Button name="BtnChar1Down" text="▼" class="letter-arrow-btn"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="letter-column">
+                <ui:Button name="BtnChar2Up" text="▲" class="letter-arrow-btn"/>
+                <ui:Label name="LabelChar2" text="A" class="letter-display"/>
+                <ui:Button name="BtnChar2Down" text="▼" class="letter-arrow-btn"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="recalibrate-middle-row" style="margin-top: 20px;">
+            <ui:Button name="BtnSaveAndRetry" class="pause-tile pause-resume">
+                <ui:Label text="Save &amp; Retry" class="pause-btn-label"/>
+            </ui:Button>
+            <ui:Button name="BtnSaveAndMenu" class="pause-tile pause-exit">
+                <ui:Label text="Save &amp; Menu" class="pause-btn-label"/>
+            </ui:Button>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

@@ -21,8 +21,12 @@ public class GameHUDController : MonoBehaviour
     [Header("Records")]
     [SerializeField] private string defaultRunnerName = "Runner";
 
+    [Header("Pause")]
+    [SerializeField] private TutorialController tutorialController;
+
+    public bool IsPaused => isPaused;
     private Label timerValueLabel;
-    private float elapsedRaceTime = 0f;
+    public float elapsedRaceTime = 0f;
     private bool isRaceFinished = false;
 
     private float[] segmentDistances;
@@ -39,7 +43,10 @@ public class GameHUDController : MonoBehaviour
     private Label countdownNumberLabel;
     private bool isCalibrating;
 
-
+    private VisualElement finishOverlay;
+    private Label finalTimeLabel;
+    private Label[] charLabels = new Label[3];
+    private int[] charIndices = new int[3] { 0, 0, 0 };
     private Transform originalParent;
     private Vector3 originalLocalPos;
     private Quaternion originalLocalRot;
@@ -54,6 +61,23 @@ public class GameHUDController : MonoBehaviour
         recalibrateOverlay = root.Q<VisualElement>("RecalibrateOverlay");
         calibratingCountdownOverlay = root.Q<VisualElement>("CalibratingCountdownOverlay");
         speedValueLabel = root.Q<Label>("SpeedValueLabel");
+        finishOverlay = root.Q<VisualElement>("FinishOverlay");
+        finalTimeLabel = root.Q<Label>("FinalTimeLabel");
+
+        for (int i = 0; i < 3; i++)
+        {
+            int index = i;
+            charLabels[index] = root.Q<Label>($"LabelChar{index}");
+            var btnUp = root.Q<Button>($"BtnChar{index}Up");
+            var btnDown = root.Q<Button>($"BtnChar{index}Down");
+            if (btnUp != null) btnUp.clicked += () => ChangeInitialChar(index, 1);
+            if (btnDown != null) btnDown.clicked += () => ChangeInitialChar(index, -1);
+        }
+        var btnSaveRetry = root.Q<Button>("BtnSaveAndRetry");
+        var btnSaveMenu = root.Q<Button>("BtnSaveAndMenu");
+
+        if (btnSaveRetry != null) btnSaveRetry.clicked += () => SaveRecordAndLoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+        if (btnSaveMenu != null) btnSaveMenu.clicked += () => SaveRecordAndLoadScene("MainMenu"); 
 
         Button btnResume = root.Q<Button>("BtnResume");
         Button btnOpenRecalibration = root.Q<Button>("BtnOpenRecalibrate");
@@ -102,9 +126,40 @@ public class GameHUDController : MonoBehaviour
             Physics.SyncTransforms();
             return;
         }
+        if (tutorialController != null && tutorialController.IsTutorialActive)
+            return;
+
         UpdateRaceTimer();
         UpdateSpeedometer();
         UpdateRaceProgress();
+    }
+    private void ChangeInitialChar(int slot, int delta)
+    {
+        charIndices[slot] = (charIndices[slot] + delta + 26) % 26;
+        if (charLabels[slot] != null)
+        {
+            charLabels[slot].text = ((char)('A' + charIndices[slot])).ToString();
+        }
+    }
+    public bool HasPassedAllCheckpoints => trackPoints != null && currentSegment >= trackPoints.Length - 2;
+    public void FinishRace()
+    {
+        if (isRaceFinished) return;
+        isRaceFinished = true;
+        //transform.SetParent(null, true);
+
+        if (finalTimeLabel != null)finalTimeLabel.text = RecordsManager.FormatTime(elapsedRaceTime);
+        if (finishOverlay != null) finishOverlay.style.display = DisplayStyle.Flex;
+        if (tutorialController != null) tutorialController.OnTutorialActiveChanged?.Invoke(true);
+    }
+
+    private void SaveRecordAndLoadScene(string sceneName)
+    {
+        string playerInitials = $"{(char)('A' + charIndices[0])}{(char)('A' + charIndices[1])}{(char)('A' + charIndices[2])}";
+        PlayerData.SaveNewRecord(playerInitials, elapsedRaceTime);
+
+        Time.timeScale = 1f;
+        UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
     }
     private void UpdateRaceTimer()
     {
@@ -141,7 +196,7 @@ public class GameHUDController : MonoBehaviour
             if (currentSegment >= trackPoints.Length - 1)
             {
                 progressFill.style.width = Length.Percent(100f);
-                //Completo la carrera
+                FinishRace();
                 return;
             }
         }
@@ -196,10 +251,13 @@ public class GameHUDController : MonoBehaviour
     public void SetPauseState(bool pause)
     {
         isPaused = pause;
+        bool isInTutorial = (tutorialController != null && tutorialController.IsTutorialActive);
 
         if (isPaused)
         {
             transform.SetParent(null, true);
+            if (isInTutorial)
+                tutorialController.SetTutorialOverlayVisible(false);
 
             pauseOverlay.style.display = DisplayStyle.Flex;
             recalibrateOverlay.style.display = DisplayStyle.None;
@@ -216,12 +274,23 @@ public class GameHUDController : MonoBehaviour
                 transform.localPosition = originalLocalPos;
                 transform.localRotation = originalLocalRot;
             }
+
             pauseOverlay.style.display = DisplayStyle.None;
             recalibrateOverlay.style.display = DisplayStyle.None;
             if (calibratingCountdownOverlay != null)
                 calibratingCountdownOverlay.style.display = DisplayStyle.None;
 
-            Time.timeScale = 1f;
+            if (isInTutorial)
+            {
+                // Vuelve a mostrar el slide del tutorial donde estaba y MANTIENE la carrera pausada
+                tutorialController.SetTutorialOverlayVisible(true);
+                Time.timeScale = 0f;
+            }
+            else
+            {
+                // Si el tutorial ya terminó, reanuda la carrera normalmente
+                Time.timeScale = 1f;
+            }
         }
     }
     private void OpenRecalibrateMenu()
@@ -237,13 +306,9 @@ public class GameHUDController : MonoBehaviour
     private IEnumerator CalibrationCountdownRoutine()
     {
         isCalibrating = true;
-
-        // 1. Ocultar menú de calibrar y mostrar pantalla "CALIBRATING... DON'T MOVE"
         recalibrateOverlay.style.display = DisplayStyle.None;
         if (calibratingCountdownOverlay != null)
             calibratingCountdownOverlay.style.display = DisplayStyle.Flex;
-
-        // 2. Cuenta regresiva de 3 segundos en tiempo real (ignora Time.timeScale = 0)
         for (int i = 3; i > 0; i--)
         {
             if (countdownNumberLabel != null)

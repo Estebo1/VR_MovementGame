@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class RunScript : MonoBehaviour
 {
+    [SerializeField] private TutorialController tutorialController;
     [SerializeField] private CharacterController body;
     [SerializeField] private GameObject leftHand;
     [SerializeField] private GameObject rightHand;
@@ -45,6 +46,8 @@ public class RunScript : MonoBehaviour
 
     private void Update()
     {
+        if (tutorialController != null && tutorialController.IsTutorialActive) return;
+
         rightCurrentPos = rightHand.transform.localPosition;
         leftCurrentPos = leftHand.transform.localPosition;
         bool isMoving = CalculateMoveHands();

@@ -14,7 +14,7 @@
                     <ui:VisualElement name="IconOptions" class="icon-box"/>
                     <ui:Label text="Options" class="tile-label-small"/>
                 </ui:Button>
-                <ui:Button name="BtnExit" class="tile tile-exit" style="border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 0;">
+                <ui:Button name="BtnExit" class="tile tile-exit">
                     <ui:VisualElement name="IconExit" class="icon-box"/>
                 </ui:Button>
             </ui:VisualElement>
@@ -24,20 +24,18 @@
         </ui:Button>
     </ui:VisualElement>
     <ui:VisualElement name="OptionsPanel" class="root-container" style="display: none;">
-        <ui:VisualElement class="header">
-            <ui:Label text="Options" class="title-label"/>
-            <ui:VisualElement class="title-underline"/>
-        </ui:VisualElement>
-        <ui:VisualElement class="middle-row">
-            <ui:VisualElement name="PostureGuideImage" class="tile posture-image-box"/>
-            <ui:VisualElement class="right-column">
-                <ui:Button name="BtnRecalibrate" class="tile tile-calibrate">
-                    <ui:Label text="Calibrate Height" class="tile-label-calibrate"/>
-                </ui:Button>
+        <ui:Label text="CALIBRATION" class="pause-title"/>
+        <ui:Label text="Copy the position and hold still" class="pause-subtitle"/>
+        <ui:VisualElement class="recalibrate-middle-row">
+            <ui:VisualElement name="PostureGuideImage" class="posture-image-box" style="width: 700px; height: 400px;">
+                <ui:Image scale-mode="ScaleToFit" source="project://database/Assets/UI%20Toolkit/1.png?fileID=2800000&amp;guid=d027068c85639b24d92bfb0dd3774c2b&amp;type=3#1" style="width: 100%; height: 100%;"/>
             </ui:VisualElement>
+            <ui:Button name="BtnCalibrateHeight" class="pause-tile tile-calibrate-action">
+                <ui:Label text="Calibrate Height" class="pause-btn-label"/>
+            </ui:Button>
         </ui:VisualElement>
-        <ui:Button name="BtnBackFromOptions" class="tile tile-records">
-            <ui:Label text="Back" class="tile-label-medium"/>
+        <ui:Button name="BtnBackFromOptions" class="pause-tile pause-exit">
+            <ui:Label text="Return" class="pause-btn-label"/>
         </ui:Button>
     </ui:VisualElement>
     <ui:VisualElement name="RecordsPanel" class="root-container" style="display: none;">
@@ -50,8 +48,11 @@
             <ui:Label text="Back" class="tile-label-medium"/>
         </ui:Button>
     </ui:VisualElement>
-    <ui:VisualElement name="CalibratingCountdownOverlay" class="pause-overlay" style="display: none; font-size: 68px;">
-            <ui:Label text="CALIBRATING..." class="pause-title" style="color: rgb(255, 233, 0);"/>
-            <ui:Label text="DONT MOVE" class="calibrating-warning"/>
+    <ui:VisualElement name="CalibratingCountdownOverlay" class="pause-overlay" style="display: none;">
+        <ui:Label text="CALIBRATING..." class="pause-title" style="color: rgb(255, 233, 0);"/>
+        <ui:Label text="DON&apos;T MOVE" class="calibrating-warning"/>
+        <ui:VisualElement class="calibrating-image-box">
+            <ui:Image scale-mode="ScaleToFit" source="project://database/Assets/UI%20Toolkit/1.png?fileID=2800000&amp;guid=d027068c85639b24d92bfb0dd3774c2b&amp;type=3#1" style="width: 100%; height: 100%;"/>
         </ui:VisualElement>
+    </ui:VisualElement>
 </ui:UXML>

@@ -6,6 +6,7 @@ TagManager:
   tags:
   - HandLeft
   - HandRight
+  - Obstacle
   layers:
   - Default
   - TransparentFX
