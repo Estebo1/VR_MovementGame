@@ -17,8 +17,7 @@
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="PauseOverlay" class="pause-overlay" style="display: none;">
-            <ui:Label text="PAUSED" class="pause-title"/>
-            <ui:VisualElement class="pause-underline"/>
+            <ui:Label text="PAUSED" class="pause-title" style="color: rgb(255, 255, 255); font-size: 73px;"/>
             <ui:VisualElement class="pause-buttons-column">
                 <ui:Button name="BtnResume" class="pause-tile pause-resume">
                     <ui:Label text="Resume" class="pause-btn-label"/>

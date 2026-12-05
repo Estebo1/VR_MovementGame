@@ -85,8 +85,6 @@ public class MainMenuController : MonoBehaviour
             PlayerData.SaveHandsPosition();
         }
         OnRecalibrateRequested?.Invoke();
-
-        // 4. Regresar a OptionsPanel
         ShowPanel(optionsPanel);
         isCalibrating = false;
     }
